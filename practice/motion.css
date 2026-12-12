@@ -1,0 +1,71 @@
+@media (prefers-reduced-motion: no-preference) {
+  [data-election-motion] {
+    --motion-delay: 0ms;
+    --motion-curve: cubic-bezier(.2, .72, .26, 1);
+  }
+
+  [data-election-motion-order="1"] { --motion-delay: 30ms; }
+  [data-election-motion-order="2"] { --motion-delay: 60ms; }
+  [data-election-motion-order="3"] { --motion-delay: 90ms; }
+
+  [data-election-motion="enter"] {
+    animation: election-enter 340ms var(--motion-curve) backwards;
+  }
+
+  [data-election-motion="detail"] {
+    animation: election-enter 380ms var(--motion-curve) 35ms backwards;
+  }
+
+  [data-election-motion="card"] {
+    animation: election-enter 320ms var(--motion-curve) var(--motion-delay) backwards;
+  }
+
+  [data-election-motion="story"] {
+    animation: election-story 420ms var(--motion-curve) backwards;
+  }
+
+  [data-election-motion="step"] {
+    animation: election-step 235ms var(--motion-curve) backwards;
+  }
+
+  [data-election-motion="step-marker"] {
+    animation: election-marker 285ms var(--motion-curve);
+  }
+
+  [data-election-motion="receipt"] {
+    animation: election-receipt 410ms var(--motion-curve);
+  }
+
+  .button,
+  .resource,
+  .voter-option,
+  .language-switch button {
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+}
+
+@keyframes election-enter {
+  from { transform: translateY(7px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes election-story {
+  from { transform: translateY(9px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes election-step {
+  from { transform: translateY(5px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes election-marker {
+  0% { transform: scale(.93); }
+  55% { transform: scale(1.09); }
+  100% { transform: scale(1); }
+}
+
+@keyframes election-receipt {
+  from { transform: translateY(4px); box-shadow: 0 0 0 3px #297a4a40; }
+  to { transform: translateY(0); box-shadow: 0 0 0 0 #297a4a00; }
+}
