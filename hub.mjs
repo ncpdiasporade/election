@@ -35,7 +35,7 @@ export function renderHub(container, { t, practiceHref = '/practice/', officialE
   const intro = element('div', 'page-intro hub-intro');
   intro.append(
     element('h1', '', t('Election Portal', 'নির্বাচন পোর্টাল')),
-    element('p', '', t('Access the official election or try the process in practice mode.', 'আনুষ্ঠানিক নির্বাচনে অংশ নিন বা আগে অনুশীলন করে দেখুন।')),
+    element('p', '', t('Access the official election or try the process in practice mode.', 'আসল নির্বাচনে ভোট দিন, অথবা আগে অনুশীলন করে দেখুন।')),
   );
 
   const choices = element('div', 'hub-options');
@@ -45,16 +45,16 @@ export function renderHub(container, { t, practiceHref = '/practice/', officialE
   official.append(
     officialStatus,
     element('h2', '', t('Official Election', 'আসল নির্বাচন')),
-    element('p', '', t('Eligible members cast their official ballot through the election committee’s voting service.', 'যাঁদের ভোট দেওয়ার অধিকার আছে, তাঁরা নির্বাচন কমিটির নির্ধারিত সেবায় ভোট দেবেন।')),
+    element('p', '', t('Eligible members cast their official ballot through the election committee’s voting service.', 'নির্বাচন কমিটির নির্ধারিত সাইটে ভোটাররা ভোট দিতে পারবেন।')),
   );
 
   if (providerHref) {
-    const link = element('a', 'button button-primary hub-action', t('Open official ballot', 'আনুষ্ঠানিক ব্যালট খুলুন'));
+    const link = element('a', 'button button-primary hub-action', t('Open official ballot', 'ভোট দিতে যান'));
     link.href = providerHref;
     link.rel = 'noopener noreferrer';
     official.append(link);
   } else {
-    official.append(element('p', 'hub-note', t('Follow the election committee’s official notices for updates.', 'সর্বশেষ খবরের জন্য নির্বাচন কমিটির আনুষ্ঠানিক নোটিশ দেখুন।')));
+    official.append(element('p', 'hub-note', t('Follow the election committee’s official notices for updates.', 'সর্বশেষ খবরের জন্য নির্বাচন কমিটির নোটিশ দেখুন।')));
   }
 
   const practice = element('article', 'hub-card hub-practice');
@@ -65,7 +65,7 @@ export function renderHub(container, { t, practiceHref = '/practice/', officialE
   practice.append(
     practiceStatus,
     element('h2', '', t('Practice Election', 'অনুশীলন নির্বাচন')),
-    element('p', '', t('Use sample data to try voting and explore the committee tools.', 'নমুনা তথ্য দিয়ে ভোট দিয়ে দেখুন ও কমিটির কাজের ধাপগুলো ঘুরে দেখুন।')),
+    element('p', '', t('Use sample data to try voting and explore the committee tools.', 'নমুনা তথ্য দিয়ে ভোট দিয়ে দেখুন। কমিটি কীভাবে ভোট চালায়, সেটাও দেখতে পারবেন।')),
     practiceLink,
   );
 

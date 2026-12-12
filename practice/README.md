@@ -18,13 +18,13 @@ Use text PDFs that follow the downloadable examples. Keep one row per person and
 
 ## Review locally
 
-Run from the repository root, then open `http://localhost:8123/election/`.
+Serve the election portal directory, then open `http://localhost:8123/practice/`. When serving the main website repository, the practice page is at `http://localhost:8123/election/practice/`.
 
 ```sh
 python3 -m http.server 8123 --bind 127.0.0.1
 ```
 
-The count has a direct URL at `/election/live/`. Follow the navigation in the same tab after voting to see its current test count.
+From the practice page, follow **Live count** in the same tab to open `live/` and see the current test count.
 
 ## July Uprising illustration
 
