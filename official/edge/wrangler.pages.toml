@@ -1,0 +1,11 @@
+name = "ncpda-election"
+pages_build_output_dir = ".pages-output"
+compatibility_date = "2026-12-01"
+
+[vars]
+ELECTION_ORIGIN = "https://election.ncpdagermany.de"
+
+[[durable_objects.bindings]]
+name = "ELECTION_STATE"
+class_name = "OfficialElectionState"
+script_name = "ncpda-election-state"

@@ -1,18 +1,10 @@
 # NCP Diaspora Alliance Germany Election Portal
 
-The public portal offers two distinct entry points in Bangla and English.
+The election portal offers two experiences in English and Bangla.
 
-- **Practice Election** opens `practice/`, a browser-only rehearsal for setup, ballots, timing, observer access and results. Keep it in one browser tab, use only sample data, and refresh to reset. [Practice walkthrough](practice/README.md)
-- **Official Election** opens the election committee's approved voting service when that service is ready for the announced election. The default configuration gives no ballot link and accepts no real votes.
+- **Practice Election** uses fictional data for setup, invitation sign-in, voting and the count. Keep it in one browser tab. Reloading starts a new practice session. [Practice walkthrough](practice/README.md)
+- **Official Election** runs on the private backend at the same address. It uses one-time email invitations, a private ballot, public turnout during voting, read-only observer access and published candidate totals after closing and review. A receipt can confirm acceptance without displaying the voter’s choices. The static GitHub Pages build keeps the official workspace closed.
 
-## Hosting
+The real roster and candidate PDFs are parsed in the administrator’s browser. Only the reviewed rows are sent to the backend. Voter participation, ballots and receipts have separate records. Candidate totals can be recalculated from the stored ballots after closing. The super admin and observers receive the aggregate report only.
 
-Deploy this folder as the root of the dedicated election site. The same files also work under `/election/` on the main website. For a local preview, run `python3 -m http.server 8123 --bind 127.0.0.1` from the directory above `election/`, then open `http://localhost:8123/election/`.
-
-## Adding an official election
-
-The portal links to a separate authenticated ballot service. The committee should first verify its rules, roster, invitation and recovery procedures, observer access, count and publication policy in that service. Test the final setup across different devices using sample accounts. After the approved election is open in the service, update `official-election.mjs` to set `status: 'open'` and provide its public absolute HTTPS entry URL. Move the status to `closed` as soon as voting ends. The ballot service must enforce its own opening and closing times independently of this link. Use a public entry URL without any individual token.
-
-Keep voter names, invitations, identity checks and ballots out of this public repository. If the contest requires a secret ballot, the voting service must keep voters' choices unlinkable to their identities. An election that permits named records needs approved recipient, access and retention rules before activation.
-
-The illustration credit is displayed in the portal footer and documented in the practice site's README.
+See the [deployment and rehearsal instructions](official/DEPLOYMENT.md) for running the official workflow on the same subdomain. The [practice guide](practice/README.md) includes the July Uprising illustration credit.

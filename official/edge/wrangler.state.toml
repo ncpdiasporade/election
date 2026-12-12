@@ -1,0 +1,13 @@
+name = "ncpda-election-state"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false
+preview_urls = false
+
+[observability]
+enabled = false
+
+[[migrations]]
+tag = "sqlite-v1"
+new_sqlite_classes = ["OfficialElectionState"]

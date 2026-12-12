@@ -1,15 +1,4 @@
-function officialProviderUrl(value) {
-  if (typeof value !== 'string' || !/^https:\/\//i.test(value)) return null;
-
-  try {
-    const url = new URL(value);
-    return url.protocol === 'https:' && !url.username && !url.password ? url.href : null;
-  } catch {
-    return null;
-  }
-}
-
-export function renderHub(container, { t, practiceHref = '/practice/', officialElection = {} }) {
+export function renderHub(container, { t, practiceHref = '/practice/', officialHref = '/official/', officialElection = {} }) {
   const document = container.ownerDocument;
 
   function element(tagName, className, label) {
@@ -26,10 +15,8 @@ export function renderHub(container, { t, practiceHref = '/practice/', officialE
     ['closed', t('Voting closed', 'ভোটগ্রহণ শেষ')],
     ['certified', t('Results certified', 'ফলাফল অনুমোদিত হয়েছে')],
   ]);
-  const { status: configuredStatus, providerUrl } = officialElection ?? {};
-  const providerHref = configuredStatus === 'open' ? officialProviderUrl(providerUrl) : null;
-  let status = configuredStatus;
-  if (!statuses.has(status) || (status === 'open' && !providerHref)) status = 'unconfigured';
+  const { status: configuredStatus, native } = officialElection ?? {};
+  const status = native && statuses.has(configuredStatus) ? configuredStatus : 'unconfigured';
 
   const hub = element('div', 'shell election-hub');
   const intro = element('div', 'page-intro hub-intro');
@@ -45,13 +32,12 @@ export function renderHub(container, { t, practiceHref = '/practice/', officialE
   official.append(
     officialStatus,
     element('h2', '', t('Official Election', 'আসল নির্বাচন')),
-    element('p', '', t('Eligible members cast their official ballot through the election committee’s voting service.', 'নির্বাচন কমিটির নির্ধারিত সাইটে ভোটাররা ভোট দিতে পারবেন।')),
+    element('p', '', t('Eligible members sign in here to cast their official ballot.', 'যাঁদের ভোট দেওয়ার অধিকার আছে, তাঁরা এখানেই লগইন করে ভোট দিতে পারবেন।')),
   );
 
-  if (providerHref) {
-    const link = element('a', 'button button-primary hub-action', t('Open official ballot', 'ভোট দিতে যান'));
-    link.href = providerHref;
-    link.rel = 'noopener noreferrer';
+  if (native) {
+    const link = element('a', 'button button-primary hub-action', t('Open official election', 'আসল নির্বাচনে যান'));
+    link.href = officialHref;
     official.append(link);
   } else {
     official.append(element('p', 'hub-note', t('Follow the election committee’s official notices for updates.', 'সর্বশেষ খবরের জন্য নির্বাচন কমিটির নোটিশ দেখুন।')));

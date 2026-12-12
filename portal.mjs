@@ -2,6 +2,7 @@ import { renderHub } from './hub.mjs';
 import { officialElection } from './official-election.mjs';
 
 const practice = new URL('./practice/', import.meta.url);
+const official = new URL('./official/', import.meta.url);
 const main = document.querySelector('#content');
 const buttons = document.querySelectorAll('#language-controls button');
 let language = 'bn';
@@ -28,7 +29,7 @@ function render() {
   document.querySelector('#illustration-credit').textContent = t('Illustration credit', 'ইলাস্ট্রেশনের ক্রেডিট');
   document.querySelector('#illustration-attribution').textContent = t('AI-assisted illustration based on a photo by ', 'এআই দিয়ে আঁকা। মূল ছবি তুলেছেন ');
   buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === language)));
-  renderHub(main, { t, practiceHref: practice.pathname, officialElection });
+  renderHub(main, { t, practiceHref: practice.pathname, officialHref: official.pathname, officialElection });
   const illustration = document.createElement('img');
   const asset = new URL('assets/july-hero-illustration-', practice);
   illustration.className = 'portal-backdrop';

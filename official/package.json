@@ -1,0 +1,19 @@
+{
+  "name": "ncpda-official-election",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server/main.mjs",
+    "password:hash": "node server/hash-password.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "nodemailer": "10.6.6"
+  },
+  "devDependencies": {
+    "wrangler": "4.172.1"
+  }
+}

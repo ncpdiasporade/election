@@ -1,6 +1,6 @@
-// Set this from the committee-approved voting service after verifying the actual election and its opening time.
-// Keep names, invitations, credentials, ballots, and observer details on the authenticated voting service.
+// The private server serves its own live configuration at this path.
+// The static site keeps the official workspace closed.
 export const officialElection = Object.freeze({
   status: 'unconfigured',
-  providerUrl: null,
+  native: false,
 });
