@@ -8,6 +8,7 @@
   "scripts": {
     "start": "node server/main.mjs",
     "password:hash": "node server/hash-password.mjs",
+    "setup:credentials": "node edge/setup-credentials.mjs",
     "test": "node --test"
   },
   "dependencies": {

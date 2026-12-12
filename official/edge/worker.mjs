@@ -24,10 +24,14 @@ export function createEdgeApi(storage, env, mailer) {
 export class OfficialElectionState extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
-    const mailer = createEdgeMailer({
-      host: env.SMTP_HOST, port: Number(env.SMTP_PORT), user: env.SMTP_USER,
-      password: env.SMTP_PASSWORD, from: env.SMTP_FROM,
-    }, { connect });
+    const mailer = {
+      send(message) {
+        return createEdgeMailer({
+          host: env.SMTP_HOST, port: Number(env.SMTP_PORT), user: env.SMTP_USER,
+          password: env.SMTP_PASSWORD, from: env.SMTP_FROM,
+        }, { connect }).send(message);
+      },
+    };
     this.handle = createEdgeApi(ctx.storage, env, mailer);
   }
 
